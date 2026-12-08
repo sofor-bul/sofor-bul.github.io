@@ -830,8 +830,10 @@ new MutationObserver(()=>{ if(!document.body.classList.contains('fv')) show('f')
 /* --- ağır vasıta servisleri (OpenStreetMap) --- */
 (()=>{
   const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   let svM=store.get('yk_svm','loc');
-  const IL=(typeof ILLER!=='undefined'?ILLER:[]);
+  const IL='Adana Adıyaman Afyon Ağrı Amasya Ankara Antalya Artvin Aydın Balıkesir Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Isparta Mersin İstanbul İzmir Kars Kastamonu Kayseri Kırklareli Kırşehir Kocaeli Konya Kütahya Malatya Manisa Kahramanmaraş Mardin Muğla Muş Nevşehir Niğde Ordu Rize Sakarya Samsun Siirt Sinop Sivas Tekirdağ Tokat Trabzon Tunceli Şanlıurfa Uşak Van Yozgat Zonguldak Aksaray Bayburt Karaman Kırıkkale Batman Şırnak Bartın Ardahan Iğdır Yalova Karabük Kilis Osmaniye Düzce'.split(' ');
   $('svIl').innerHTML=IL.map(c=>`<option value="${esc(c)}">`).join('');
   const setMode=m=>{svM=m;document.querySelectorAll('#svMode .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
     $('svCityBox').classList.toggle('hide',m!=='city');$('svFromBox').classList.toggle('hide',m!=='route');$('svToBox').classList.toggle('hide',m!=='route');
