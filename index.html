@@ -900,7 +900,12 @@ new MutationObserver(()=>{ if(!document.body.classList.contains('fv')) show('f')
   const route=async(a,b)=>{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`);const j=await r.json();if(!j.routes||!j.routes.length)throw new Error('Güzergâh bulunamadı.');
     const c=j.routes[0].geometry.coordinates.map(p=>[p[1],p[0]]);const out=[c[0]];let acc=0;for(let i=1;i<c.length;i++){acc+=hav(c[i-1],c[i]);if(acc>=4){out.push(c[i]);acc=0;}}out.push(c[c.length-1]);return {pts:out,km:Math.round(j.routes[0].distance/1000)};};
   const OVS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-  const overpass=async area=>{const q=`[out:json][timeout:60];(nwr["shop"~"^(tyres|car_repair|truck_repair|truck)$"](${area});nwr["craft"="car_repair"](${area});nwr["amenity"="car_wash"](${area});nwr["service:vehicle:oil_change"="yes"](${area}););out center tags 600;`;
+  const ovOne=async area=>{const q=`[out:json][timeout:90];(nwr["shop"~"^(tyres|car_repair|truck_repair|truck)$"](${area});nwr["craft"="car_repair"](${area});nwr["amenity"="car_wash"](${area});nwr["service:vehicle:oil_change"="yes"](${area}););out center tags 400;`;
+    let last;for(let t=0;t<2;t++)for(const u of OVS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});const tx=await r.text();if(r.ok&&tx.trim().startsWith('{'))return JSON.parse(tx).elements||[];last=new Error('Harita sunucusu yoğun, tekrar deneniyor…');}catch(e){last=e;}await new Promise(z=>setTimeout(z,1500));}throw new Error('Harita sunucusu şu an yoğun. Birkaç dakika sonra tekrar dene.');};
+  const overpass=async area=>{
+    if(Array.isArray(area)){const out=[];const CH=18;for(let i=0;i<area.pts.length;i+=CH){const seg=area.pts.slice(Math.max(0,i-1),i+CH);msg(`Servisler aranıyor… %${Math.round(100*Math.min(1,(i+CH)/area.pts.length))}`);out.push(...await ovOne('around:'+area.off+','+seg.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(',')));}return out;}
+    return ovOne(area);};
+  const overpassOld=async area=>{const q=`[out:json][timeout:60];(nwr["shop"~"^(tyres|car_repair|truck_repair|truck)$"](${area});nwr["craft"="car_repair"](${area});nwr["amenity"="car_wash"](${area});nwr["service:vehicle:oil_change"="yes"](${area}););out center tags 600;`;
     let last;for(const u of OVS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return (await r.json()).elements||[];last=new Error('Sunucu meşgul ('+r.status+')');}catch(e){last=e;}}throw last||new Error('Servis sunucusuna ulaşılamadı.');};
   const UP=s=>String(s||'').replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
   const HEAVYRE=/(^|[^A-ZÇĞİÖŞÜ])(TIR|DAF|MAN|IVECO|SCANIA)([^A-ZÇĞİÖŞÜ]|$)|KAMYON|AĞIR VASITA|TRUCK|OTOBÜS|DORSE|ÇEKİCİ|RENAULT TRUCKS|VOLVO TRUCKS|KAROSER|TAKOGRAF|DİNGİL/;
@@ -927,7 +932,7 @@ new MutationObserver(()=>{ if(!document.body.classList.contains('fv')) show('f')
       if(svM==='route'){
         const fq=$('svFrom').value.trim(),tq=$('svTo').value.trim();if(!tq)throw new Error('Nereye kısmını yaz.');
         msg('Güzergâh hesaplanıyor…');const a=fq?await geo(fq):await myPos();const b=await geo(tq);const rt=await route(a,b);pts=rt.pts;
-        const off=+$('svOff').value;area='around:'+off+','+pts.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');info=`${fq||'Konumun'} → ${tq} (${rt.km} km) boyunca`;
+        const off=+$('svOff').value;const sp=[pts[0]];let acc=0;for(let i=1;i<pts.length;i++){acc+=hav(pts[i-1],pts[i]);if(acc>=Math.max(6,off/1000*1.2)){sp.push(pts[i]);acc=0;}}sp.push(pts[pts.length-1]);area=[];area.pts=sp;area.off=off;info=`${fq||'Konumun'} → ${tq} (${rt.km} km) boyunca`;
       }else{
         msg(svM==='loc'?'Konumun alınıyor…':'Şehir bulunuyor…');
         ref=svM==='loc'?await myPos():await geo($('svCity').value.trim()||(()=>{throw new Error('Şehir yaz.');})());
