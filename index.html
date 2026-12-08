@@ -188,6 +188,7 @@ h3{color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em
     <button class="tab on" data-t="yuk"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.5h12v10h-12zM13.5 9h4.5l4 4v2.5h-8.5"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>Yük</button>
     <button class="tab" data-t="sof"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/></svg>İş ara</button>
     <button class="tab" data-t="bul"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c0-4 3.4-7 7.5-7 1.6 0 3 .4 4.2 1.1"/><circle cx="17.5" cy="17.5" r="3"/><path d="M19.7 19.7 22 22"/></svg>Şoför bul</button>
+    <button class="tab" data-t="serv"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Servis</button>
     <button class="tab" data-t="fav">★ <span id="favN"></span></button>
   </div>
   <div class="resBar hide" id="resBar"><div class="ri" id="resInfo"><b id="resN"></b><span id="resF"></span></div></div>
@@ -222,6 +223,10 @@ h3{color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em
 
   <div id="hPay" class="hide">
     <div class="sub">İlanı bir kez yaz, grupları seç. Her grupta "Kopyala ve aç"a bas, Facebook'ta yapıştırıp paylaş.</div>
+  </div>
+
+  <div id="hServ" class="hide">
+    <div class="sub">Ağır vasıta lastikçi, tamirci, yıkama ve yağlama yerleri. Aramayı aşağıdan yap.</div>
   </div>
 
   <div id="hFav" class="hide">
@@ -263,6 +268,33 @@ h3{color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em
       <div class="out hide" id="copyOut"></div>
     </div>
     <div id="sList"></div>
+  </section>
+
+  <section id="pServ" class="hide">
+    <div class="card" style="padding-right:14px">
+      <div class="route" style="font-size:16px">🔧 Ağır vasıta servisleri</div>
+      <div class="sub" style="margin:4px 0 10px">Lastikçi, tamirci, yıkama ve yağlama yerlerini konumuna, bir şehre ya da güzergâhına göre bul.</div>
+      <div class="chips" id="svMode">
+        <span class="chip on" data-m="loc">📍 Konumum</span><span class="chip" data-m="city">🏙 Şehir</span><span class="chip" data-m="route">🛣 Güzergâh</span>
+      </div>
+      <div class="filters" style="margin-top:10px">
+        <div id="svCityBox" class="hide"><label>Şehir / ilçe</label><input type="text" id="svCity" list="svIl" placeholder="örn. Konya veya Sincan, Ankara"></div>
+        <div id="svFromBox" class="hide"><label>Nereden</label><input type="text" id="svFrom" list="svIl" placeholder="örn. Ankara (boş = konumum)"></div>
+        <div id="svToBox" class="hide"><label>Nereye</label><input type="text" id="svTo" list="svIl" placeholder="örn. İzmir"></div>
+        <div id="svRadBox"><label>Mesafe</label><select id="svRad"><option value="10000">10 km</option><option value="25000" selected>25 km</option><option value="50000">50 km</option></select></div>
+        <div id="svOffBox" class="hide"><label>Yoldan uzaklık</label><select id="svOff"><option value="2000">2 km</option><option value="5000" selected>5 km</option><option value="10000">10 km</option></select></div>
+      </div>
+      <datalist id="svIl"></datalist>
+      <label style="display:block;margin:4px 0 4px">Hizmet</label>
+      <div class="chips" id="svCat">
+        <span class="chip on" data-c="lastik">🛞 Lastikçi</span><span class="chip on" data-c="tamir">🔧 Tamirci</span><span class="chip on" data-c="yikama">🚿 Yıkama</span><span class="chip on" data-c="yag">🛢 Yağlama</span>
+      </div>
+      <div class="row" style="margin-top:8px"><label class="row" style="margin:0"><input type="checkbox" id="svHeavy" checked> Sadece tır / kamyon / ağır vasıta servisleri</label></div>
+      <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="svGo">🔍 Servis ara</button></div>
+      <div class="sub" id="svMsg" style="margin-top:8px"></div>
+    </div>
+    <div id="svList"></div>
+    <div class="note">Servis bilgileri OpenStreetMap'ten (© OpenStreetMap katkıcıları) anlık çekilir. Her işletme haritada kayıtlı olmayabilir; aramadan önce telefonla teyit et.</div>
   </section>
 
   <section id="pFav" class="hide"><div id="fList"></div></section>
@@ -374,6 +406,7 @@ function markSeen(id,on){ if(on) seen.add(id); else seen.delete(id); store.set('
   document.querySelectorAll(`[data-card="${CSS.escape(id)}"]`).forEach(c=>c.classList.toggle('seen',seen.has(id)));
   document.querySelectorAll(`[data-seen="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle('on',seen.has(id)); b.textContent=seen.has(id)?'✓ İncelendi':'👁 İncelendi olarak işaretle';}); }
 document.addEventListener('click',e=>{
+  const dv=e.target.closest('[data-det]'); if(dv){ const el=document.getElementById('det-'+dv.dataset.det); if(el){ const h=el.classList.toggle('hide'); dv.textContent=h?'📄 İlanı gör':'📄 İlanı gizle'; } return; }
   const b=e.target.closest('[data-seen]'); if(b){ markSeen(b.dataset.seen, !seen.has(b.dataset.seen)); return; }
   const l=e.target.closest('.card a.lnk, .card a.tel, .card a.telIn'); if(l){ const c=l.closest('[data-card]'); if(c) markSeen(c.dataset.card,true); }
 });
@@ -391,19 +424,25 @@ function sofCard(r,fv){
   const head = r.ti ? esc(r.ti) : (r.c.length?esc(r.c.join(', ')):'<span style="color:var(--mute)">Şehir belirtilmemiş</span>');
   const place = r.ti ? esc(r.c.join(', ')+(r.ilce?' / '+r.ilce:'')) : '';
   const when = r.age ? (r.age==='Son gün'?'Son başvuru günü':esc(r.age)+' önce') : (dayName(r.d.slice(0,10))+(r.d.length>10?', '+esc(r.d.slice(11)):''));
-  const lnk = r.u ? `<a class="lnk" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(srcName(r))}'de aç</a>` : '';
+  const web = ['kariyer','linkedin','sahibinden'].includes(r.src);
+  let lnk = '';
+  if(web && r.u){
+    lnk = r.det ? `<button class="lnk" type="button" data-det="${esc(r.id)}">📄 İlanı gör</button>` : `<a class="lnk" href="${esc(r.u)}" target="_blank" rel="noopener">📄 İlanı gör</a>`;
+    if(r.src==='kariyer'||r.src==='linkedin') lnk += `<a class="lnk" style="background:var(--ok);color:#fff" href="${esc(r.u)}" target="_blank" rel="noopener">✍ Başvur</a>`;
+  } else if(r.u) lnk = `<a class="lnk" href="${esc(r.u)}" target="_blank" rel="noopener">${esc(srcName(r))}'de aç</a>`;
+  const det = (web && r.det) ? `<div class="txt det hide" id="det-${esc(r.id)}" style="white-space:pre-line;margin-top:10px;border-top:1px solid var(--line);padding-top:8px">${telTxt(r.det)}${r.u?`<div style="margin-top:8px"><a class="telIn" href="${esc(r.u)}" target="_blank" rel="noopener">İlanın tamamı ${esc(srcName(r))}'de →</a></div>`:''}</div>` : '';
   return `<div class="card ${seen.has(r.id)?'seen':''}" data-card="${esc(r.id)}">${starBtn(r.id)}
     <div class="route">${head}</div>
     <div class="meta">${place?place+' · ':''}${when} · ${esc(srcName(r)==='Facebook'?'Facebook: '+r.g:srcName(r))}${r.a?' · '+esc(r.a):''}</div>
     <div class="tags">${r.y==='firma'?'<span class="tag b">Firma şoför arıyor</span>':r.y==='sofor'?'<span class="tag b">Şoför iş arıyor</span>':''}${(r.k||[]).map(x=>`<span class="tag ${HEAVY.includes(x)?'':'grey'}">${esc(x)}</span>`).join('')}${r.ap?'<span class="tag" style="background:var(--ok);color:#fff">Başvurdun</span>':''}</div>
-    ${r.t?`<div class="txt">${telTxt(r.t)}</div>`:''}${tels(r.p)}${lnk}${seenBtn(r.id)}${fv?favTools(r.id):''}</div>`;
+    ${r.t?`<div class="txt">${telTxt(r.t)}</div>`:''}${tels(r.p)}${lnk}${det}${seenBtn(r.id)}${fv?favTools(r.id):''}</div>`;
 }
 
 /* --- sekmeler --- */
 function showTab(t){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const tk = t==='bul'?'sof':t; const nm = t==='bul'?'sofor':'firma'; const chg = nm!==sMode; sMode = nm;
-  [['yuk','Yuk'],['sof','Sof'],['fav','Fav'],['pay','Pay']].forEach(([k,n])=>{$('h'+n).classList.toggle('hide',tk!==k); $('p'+n).classList.toggle('hide',tk!==k);});
+  [['yuk','Yuk'],['sof','Sof'],['fav','Fav'],['pay','Pay'],['serv','Serv']].forEach(([k,n])=>{$('h'+n).classList.toggle('hide',tk!==k); $('p'+n).classList.toggle('hide',tk!==k);});
   if(tk==='sof' && chg){ try{ fillS(); renderS(); }catch(e){} }
   if(t==='fav') renderF();
   store.set('yk_tab',t);
@@ -786,6 +825,77 @@ new MutationObserver(()=>{ if(!document.body.classList.contains('fv')) show('f')
  document.addEventListener('DOMContentLoaded',lbl); lbl();
  document.addEventListener('click',e=>{ if(e.target.closest('#themeBtn')){ const n=eff()==='dark'?'light':'dark'; R.dataset.theme=n; put(n); lbl(); } });
 })();
+</script>
+<script>
+/* --- ağır vasıta servisleri (OpenStreetMap) --- */
+(()=>{
+  const $=id=>document.getElementById(id);
+  let svM=store.get('yk_svm','loc');
+  const IL=(typeof ILLER!=='undefined'?ILLER:[]);
+  $('svIl').innerHTML=IL.map(c=>`<option value="${esc(c)}">`).join('');
+  const setMode=m=>{svM=m;document.querySelectorAll('#svMode .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));
+    $('svCityBox').classList.toggle('hide',m!=='city');$('svFromBox').classList.toggle('hide',m!=='route');$('svToBox').classList.toggle('hide',m!=='route');
+    $('svRadBox').classList.toggle('hide',m==='route');$('svOffBox').classList.toggle('hide',m!=='route');try{store.set('yk_svm',m);}catch(e){}};
+  setMode(svM);
+  $('svMode').onclick=e=>{const c=e.target.closest('.chip');if(c)setMode(c.dataset.m);};
+  $('svCat').onclick=e=>{const c=e.target.closest('.chip');if(c)c.classList.toggle('on');};
+  const msg=t=>$('svMsg').innerHTML=t;
+  const myPos=()=>new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('Konum desteklenmiyor'));
+    navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),()=>no(new Error('Konum izni verilmedi. Telefon ayarlarından Şoför Bul / Chrome için konum iznini aç ya da Şehir seçeneğini kullan.')),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});});
+  const geo=async q=>{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=tr&limit=1&accept-language=tr&q='+encodeURIComponent(q));const j=await r.json();if(!j.length)throw new Error('"'+q+'" bulunamadı.');return [+j[0].lat,+j[0].lon];};
+  const hav=(a,b)=>{const R=6371,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t;const x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+  const route=async(a,b)=>{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`);const j=await r.json();if(!j.routes||!j.routes.length)throw new Error('Güzergâh bulunamadı.');
+    const c=j.routes[0].geometry.coordinates.map(p=>[p[1],p[0]]);const out=[c[0]];let acc=0;for(let i=1;i<c.length;i++){acc+=hav(c[i-1],c[i]);if(acc>=4){out.push(c[i]);acc=0;}}out.push(c[c.length-1]);return {pts:out,km:Math.round(j.routes[0].distance/1000)};};
+  const OVS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  const overpass=async area=>{const q=`[out:json][timeout:60];(nwr["shop"~"^(tyres|car_repair|truck_repair|truck)$"](${area});nwr["craft"="car_repair"](${area});nwr["amenity"="car_wash"](${area});nwr["service:vehicle:oil_change"="yes"](${area}););out center tags 600;`;
+    let last;for(const u of OVS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return (await r.json()).elements||[];last=new Error('Sunucu meşgul ('+r.status+')');}catch(e){last=e;}}throw last||new Error('Servis sunucusuna ulaşılamadı.');};
+  const UP=s=>String(s||'').replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
+  const HEAVYRE=/\bTIR\b|TIR |KAMYON|AĞIR VASITA|AĞIR|TRUCK|OTOBÜS|DORSE|ÇEKİCİ|SCANIA|IVECO|\bDAF\b|\bMAN\b|RENAULT TRUCKS|VOLVO TRUCKS|MERCEDES-BENZ TÜRK|KAROSER|TAKOGRAF|MAKAS|DİNGİL|FREN/;
+  const cats=t=>{const n=UP((t.name||'')+' '+(t.description||'')+' '+(t.brand||''));const c=new Set();
+    if(t.shop==='tyres'||/LASTİK|TYRE|TIRE/.test(n))c.add('lastik');
+    if(t.amenity==='car_wash'||/YIKAMA|WASH/.test(n))c.add('yikama');
+    if(t['service:vehicle:oil_change']==='yes'||/YAĞLAMA|YAĞ DEĞİŞİM|MADENİ YAĞ|\bYAĞ\b|OIL|LUBE/.test(n))c.add('yag');
+    if(['car_repair','truck_repair','truck'].includes(t.shop)||t.craft==='car_repair'||/TAMİR|SERVİS|OTO |MOTOR|ELEKTRİK|KAPORTA|MEKANİK/.test(n))c.add('tamir');
+    return c;};
+  const heavy=t=>t.shop==='truck_repair'||t.shop==='truck'||t.hgv==='yes'||t['service:vehicle:truck']==='yes'||t['service:vehicle:hgv']==='yes'||HEAVYRE.test(UP((t.name||'')+' '+(t.description||'')));
+  const CN={lastik:'🛞 Lastikçi',tamir:'🔧 Tamirci',yikama:'🚿 Yıkama',yag:'🛢 Yağlama'};
+  const addr=t=>[t['addr:street']&&(t['addr:street']+(t['addr:housenumber']?' '+t['addr:housenumber']:'')),t['addr:district']||t['addr:suburb'],t['addr:city']||t['addr:province']].filter(Boolean).join(', ');
+  const card=(x)=>{const t=x.t;const tel=t.phone||t['contact:phone']||t.mobile||t['contact:mobile']||'';
+    return `<div class="card" style="padding-right:14px"><div class="route">${esc(t.name||'İsimsiz işletme')}</div>
+    <div class="meta">${x.km!=null?x.km.toFixed(1)+' km'+(x.lbl?' · '+x.lbl:''):''}${addr(t)?' · '+esc(addr(t)):''}${t.opening_hours?' · 🕒 '+esc(t.opening_hours):''}</div>
+    <div class="tags">${[...x.c].map(c=>`<span class="tag">${CN[c]}</span>`).join('')}${x.h?'<span class="tag b">Ağır vasıta</span>':''}</div>
+    ${tel?tel.split(/[;,]/).slice(0,2).map(p=>`<a class="tel" href="tel:${esc(p.replace(/[^\d+]/g,''))}">📞 ${esc(p.trim())}</a>`).join(''):''}
+    <a class="lnk" href="https://www.google.com/maps/dir/?api=1&destination=${x.p[0]},${x.p[1]}" target="_blank" rel="noopener">🧭 Yol tarifi</a></div>`;};
+  $('svGo').onclick=async()=>{
+    const want=new Set([...document.querySelectorAll('#svCat .chip.on')].map(c=>c.dataset.c));if(!want.size)return msg('En az bir hizmet seç.');
+    const onlyH=$('svHeavy').checked;$('svList').innerHTML='';$('svGo').disabled=true;
+    try{
+      let area,ref=null,pts=null,info='';
+      if(svM==='route'){
+        const fq=$('svFrom').value.trim(),tq=$('svTo').value.trim();if(!tq)throw new Error('Nereye kısmını yaz.');
+        msg('Güzergâh hesaplanıyor…');const a=fq?await geo(fq):await myPos();const b=await geo(tq);const rt=await route(a,b);pts=rt.pts;
+        const off=+$('svOff').value;area='around:'+off+','+pts.map(p=>p[0].toFixed(5)+','+p[1].toFixed(5)).join(',');info=`${fq||'Konumun'} → ${tq} (${rt.km} km) boyunca`;
+      }else{
+        msg(svM==='loc'?'Konumun alınıyor…':'Şehir bulunuyor…');
+        ref=svM==='loc'?await myPos():await geo($('svCity').value.trim()||(()=>{throw new Error('Şehir yaz.');})());
+        area=`around:${$('svRad').value},${ref[0]},${ref[1]}`;info=(svM==='loc'?'Konumuna':esc($('svCity').value))+' '+(+$('svRad').value/1000)+' km yakınında';
+      }
+      msg('Servisler aranıyor…');
+      const els=await overpass(area);
+      let rows=els.map(e=>{const p=e.center?[e.center.lat,e.center.lon]:[e.lat,e.lon];const t=e.tags||{};return {t,p,c:cats(t),h:heavy(t)};}).filter(x=>x.p[0]&&[...x.c].some(c=>want.has(c)));
+      const seenK=new Set();rows=rows.filter(x=>{const k=(x.t.name||'')+x.p[0].toFixed(3)+x.p[1].toFixed(3);if(seenK.has(k))return false;seenK.add(k);return true;});
+      const all=rows.length;if(onlyH)rows=rows.filter(x=>x.h);
+      if(pts){let cum=[0];for(let i=1;i<pts.length;i++)cum[i]=cum[i-1]+hav(pts[i-1],pts[i]);
+        rows.forEach(x=>{let bi=0,bd=1e9;pts.forEach((q,i)=>{const d=hav(q,x.p);if(d<bd){bd=d;bi=i;}});x.km=cum[bi];x.lbl='yoldan '+bd.toFixed(1)+' km';});rows.sort((a,b)=>a.km-b.km);rows.forEach(x=>x.km=x.km);}
+      else{rows.forEach(x=>x.km=hav(ref,x.p));rows.sort((a,b)=>a.km-b.km);}
+      if(pts)rows.forEach(x=>{x.lbl='başlangıçtan · '+x.lbl;});
+      msg(rows.length?`<b>${rows.length} servis</b> bulundu · ${info}${onlyH&&all>rows.length?` · tüm servisler dahil ${all}`:''}`:(onlyH&&all?`${info} ağır vasıtaya özel kayıtlı servis bulunamadı. "Sadece tır / kamyon" işaretini kaldırırsan ${all} genel servis görünür.`:`${info} kayıtlı servis bulunamadı. Mesafeyi artırmayı dene.`));
+      $('svList').innerHTML=rows.slice(0,200).map(card).join('');
+    }catch(e){msg('⚠ '+esc(e.message||'Bir hata oluştu, tekrar dene.'));}
+    finally{$('svGo').disabled=false;}
+  };
+})();
+
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
 </body>
