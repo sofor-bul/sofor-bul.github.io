@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Şoför Bul</title>
+<title>Hostes</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Şoför Bul">
+<meta name="apple-mobile-web-app-title" content="Hostes">
 <meta name="theme-color" content="#16213a">
 <style>
 :root{--bg:#eeede8;--card:#faf9f5;--ink:#2b2f36;--mute:#686c73;--line:#dddad2;--acc:#b9541f;--acc2:#f6eadf;--ok:#2f7650;--blue:#3561a8;--blue2:#e5ebf4;--star:#d9a21b}
@@ -183,6 +183,57 @@ h3{color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em
 </style>
 </head>
 <body>
+<div id="hWel" class="wel" role="dialog" aria-label="Hostes'e hoş geldin">
+ <div class="welIn">
+  <div class="welTop">
+   <div class="welBrand">
+    <svg class="welLogo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1d3f8f"/><path d="M13 17.5c3-3.6 7-5.5 11-5.5s8 1.9 11 5.5l-2.2 1.4H15.2z" fill="#f2a516"/><circle cx="24" cy="24.5" r="6.2" fill="#fff"/><path d="M12.5 39c1.2-6.2 6-9.6 11.5-9.6s10.3 3.4 11.5 9.6z" fill="#fff"/><path d="M21 30.2l3 3.2 3-3.2" fill="none" stroke="#f2a516" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><div class="welName">Hostes</div><div class="welSub">Taşımacılığın buluşma noktası</div></div>
+   </div>
+   <button class="welLogin" type="button" data-wel="login">Giriş yap</button>
+  </div>
+  <p class="welLead">İş, şoför, yük ve yol servisi tek uygulamada. Firmalar ve şoförler için ücretsiz.</p>
+  <div class="welGrid">
+   <div class="welCard"><span class="welIc">💼</span><b>İş ara</b><small>Şoför arayan firmalar</small></div>
+   <div class="welCard"><span class="welIc">🧑‍✈️</span><b>Şoför bul</b><small>İş arayan şoförler</small></div>
+   <div class="welCard"><span class="welIc">📦</span><b>Yük ilanları</b><small>Güzergâha göre yük</small></div>
+   <div class="welCard"><span class="welIc">🔧</span><b>Yol servisi</b><small>Tır tamir, park, yakıt</small></div>
+  </div>
+  <div class="welStat"><small>Güncel ilan</small><b>400+</b><span>her gün yenilenir</span></div>
+  <button class="welGo" type="button" data-wel="join">Ücretsiz üye ol</button>
+  <p class="welFoot">İlanları görmek için üyelik gerekir · Zaten üye misin? <a href="#" data-wel="login">Giriş yap</a></p>
+ </div>
+</div>
+<style>
+.wel{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow-y:auto;display:flex;justify-content:center;font-family:inherit}
+.wel.hide{display:none}
+.welIn{width:100%;max-width:460px;padding:28px 20px 32px;box-sizing:border-box}
+.welTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.welBrand{display:flex;align-items:center;gap:12px}
+.welLogo{width:52px;height:52px;flex:none}
+.welName{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-.3px}
+.welSub{font-size:13.5px;color:var(--mute)}
+.welLogin{background:transparent;border:1.5px solid var(--acc);color:var(--acc);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.welLead{font-size:17px;line-height:1.5;color:var(--ink);margin:22px 0 18px}
+.welGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.welCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:3px}
+.welCard b{font-size:15.5px;color:var(--ink)}
+.welCard small{font-size:13px;color:var(--mute)}
+.welIc{font-size:22px}
+.welStat{margin:16px 0;background:var(--acc2);border-radius:14px;padding:12px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.welStat small{width:100%;font-size:13px;color:var(--mute)}
+.welStat b{font-size:28px;color:var(--acc)}
+.welStat span{font-size:13px;color:var(--mute)}
+.welGo{width:100%;height:52px;border:none;border-radius:14px;background:var(--acc);color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(29,63,143,.25)}
+.welFoot{text-align:center;font-size:13px;color:var(--mute);margin:12px 0 0}
+.welFoot a{color:var(--acc);font-weight:700}
+</style>
+<script>
+(()=>{const w=document.getElementById('hWel');
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-wel]');if(!b)return;e.preventDefault();w.classList.add('hide');});
+})();
+</script>
+
 <header><div class="wrap">
   <div class="tabs">
     <button class="tab on" data-t="yuk"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.5h12v10h-12zM13.5 9h4.5l4 4v2.5h-8.5"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>Yük</button>
@@ -852,7 +903,7 @@ new MutationObserver(()=>{ if(!document.body.classList.contains('fv')) show('f')
   const overpass=async area=>{const q=`[out:json][timeout:60];(nwr["shop"~"^(tyres|car_repair|truck_repair|truck)$"](${area});nwr["craft"="car_repair"](${area});nwr["amenity"="car_wash"](${area});nwr["service:vehicle:oil_change"="yes"](${area}););out center tags 600;`;
     let last;for(const u of OVS){try{const r=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok)return (await r.json()).elements||[];last=new Error('Sunucu meşgul ('+r.status+')');}catch(e){last=e;}}throw last||new Error('Servis sunucusuna ulaşılamadı.');};
   const UP=s=>String(s||'').replace(/i/g,'İ').replace(/ı/g,'I').toUpperCase();
-  const HEAVYRE=/\bTIR\b|TIR |KAMYON|AĞIR VASITA|AĞIR|TRUCK|OTOBÜS|DORSE|ÇEKİCİ|SCANIA|IVECO|\bDAF\b|\bMAN\b|RENAULT TRUCKS|VOLVO TRUCKS|MERCEDES-BENZ TÜRK|KAROSER|TAKOGRAF|MAKAS|DİNGİL|FREN/;
+  const HEAVYRE=/(^|[^A-ZÇĞİÖŞÜ])(TIR|DAF|MAN|IVECO|SCANIA)([^A-ZÇĞİÖŞÜ]|$)|KAMYON|AĞIR VASITA|TRUCK|OTOBÜS|DORSE|ÇEKİCİ|RENAULT TRUCKS|VOLVO TRUCKS|KAROSER|TAKOGRAF|DİNGİL/;
   const cats=t=>{const n=UP((t.name||'')+' '+(t.description||'')+' '+(t.brand||''));const c=new Set();
     if(t.shop==='tyres'||/LASTİK|TYRE|TIRE/.test(n))c.add('lastik');
     if(t.amenity==='car_wash'||/YIKAMA|WASH/.test(n))c.add('yikama');
