@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08 16:25",
+"updated": "2026-12-09 00:20",
 "scanned": {
 "217310619927829": "2026-12-04 20:35",
 "584315118039257": "2026-12-04 20:35",
@@ -80,7 +80,15 @@
 "1533399140233390": "2026-12-08 16:25",
 "1050215068796502": "2026-12-08 16:25",
 "295850174162602": "2026-12-08 16:25",
-"30534502606193234": "2026-12-08 16:25"
+"30534502606193234": "2026-12-08 16:25",
+"688198708504420": "2026-12-09 00:20",
+"163803917564345": "2026-12-09 00:20",
+"ankaraisilanlarisitesi": "2026-12-09 00:20",
+"1841501526086698": "2026-12-09 00:20",
+"310746245794650": "2026-12-09 00:20",
+"125344821273755": "2026-12-09 00:20",
+"ankara.cesitli.is.ilanlari.kubilay.atici": "2026-12-09 00:20",
+"196080129760743": "2026-12-09 00:20"
 },
 "items": [
 {
@@ -1466,6 +1474,22 @@
 "a": "Sezai Karcı",
 "y": "sofor",
 "t": "Şoförüm, aktif kullanıyorum. SRC 2-4, psikoteknik var. İkamet Yenikent (Ankara). Yaş 50, emekliyim."
+},
+{
+"g": "Ankara iş ilanları sitesi",
+"gid": "ankaraisilanlarisitesi",
+"d": "2026-12-07",
+"a": "Sp Isealim",
+"y": "firma",
+"t": "ŞOFÖR İLANI: Temelli'de (Ankara) çalışacak, 55 yaşa kadar, D sınıfı ehliyetli, SRC 2'si olan, yarım otobüs deneyimli erkek şoför alınacak. Sadece Güneşevler, Karapürçek ve Siteler bölgesinden alım. Çalışma 06:30-09:00 / 16:00-19:00, haftada bir gün izin."
+},
+{
+"g": "ANKARA İŞ & ELEMAN İLANLARI 06",
+"gid": "125344821273755",
+"d": "2026-12-08 09:45",
+"a": "Hasan Şengül",
+"y": "firma",
+"t": "Zincir marketlere ürün dağıtımı yapacak şoför arkadaşlar arıyoruz. Yer: Yenimahalle Şentepe (Ankara). Detaylı bilgi 0506 522 36 45"
 }
 ]
 }
